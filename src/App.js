@@ -83,7 +83,7 @@ export default function VSDPrototype() {
   );
   const activeImage  = albumImages.find(x => x.id === activeImageId) || albumImages[0] || null;
 
-  const albumCount = (name) => images.filter(img => img.album === name).length;
+  const albumCount = (name) => images.filter(img => img.album === name && !hiddenImages.includes(img.id)).length;
 
   // close dropdowns on outside click
   useEffect(() => {
@@ -671,4 +671,3 @@ export default function VSDPrototype() {
     </div>
   );
 }
-
